@@ -2,21 +2,24 @@
 
 #include <filesystem>
 
-using Path = std::filesystem::path;
-
-class FileSystemObject
+namespace Scald
 {
-public:
-    FileSystemObject() = default;
-    FileSystemObject(const Path& relativePath);
-    virtual ~FileSystemObject() noexcept = default;
+    using Path = std::filesystem::path;
 
-    virtual void Copy() = 0;
-    virtual void Move() = 0;
-    virtual void Delete() = 0;
+    class FileSystemObject
+    {
+    public:
+        FileSystemObject() = default;
+        FileSystemObject(const Path& relativePath);
+        virtual ~FileSystemObject() noexcept = default;
 
-    Path GetPath() const;
+        virtual void Copy() = 0;
+        virtual void Move() = 0;
+        virtual void Delete() = 0;
 
-protected:
-    Path m_path;
-};
+        Path GetPath() const;
+
+    protected:
+        Path m_path;
+    };
+}

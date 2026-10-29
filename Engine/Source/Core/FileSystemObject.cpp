@@ -1,5 +1,7 @@
 #include "FileSystemObject.h"
 
+using namespace Scald;
+
 FileSystemObject::FileSystemObject(const Path& relativePath)
     : m_path(relativePath)
 {

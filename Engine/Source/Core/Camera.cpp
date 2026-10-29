@@ -10,11 +10,11 @@ Camera::Camera()
       m_fovYRad(0.0f),
       m_aspectRatio(0.0f),
       m_nearWindowHeight(0.0f),
-      m_farWindowHeight(0.0f)
+      m_farWindowHeight(0.0f),
+      m_view(XMMatrixIdentity()),
+      m_persProj(XMMatrixIdentity()),
+      m_orthProj(XMMatrixIdentity())
 {
-    m_view = XMMatrixIdentity();
-    m_persProj = XMMatrixIdentity();
-    m_orthProj = XMMatrixIdentity();
     // to update view matrix on the first update call
     m_isDirty = true;
 }
@@ -23,14 +23,19 @@ void Camera::Update(float deltaTime)
 {
     if (!m_isDirty) return;
 
-    // View matrix
-    XMVECTOR pos = GetPosition();
-    XMVECTOR target = pos + XMLoadFloat3(&m_forward);
-    XMVECTOR up = XMLoadFloat3(&m_up);
-
-    m_view = XMMatrixLookAtLH(pos, target, up);
+    UpdateView();
 
     m_isDirty = false;
+}
+
+void Camera::UpdateView()
+{
+    // View matrix
+    const XMVECTOR pos = GetPosition();
+    const XMVECTOR target = pos + XMLoadFloat3(&m_forward);
+    const XMVECTOR up = XMLoadFloat3(&m_up);
+
+    m_view = XMMatrixLookAtLH(pos, target, up);
 }
 
 void Camera::Reset(float fovAngleYDegrees, float aspectRatio, float nearZ, float farZ)

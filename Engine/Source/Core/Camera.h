@@ -13,11 +13,13 @@ namespace Scald
         /*virtual */ ~Camera() = default;
 
         void Update(float deltaTime);
+        void UpdateView();
         void Reset(float fovAngleY, float aspectRatio, float nearZ, float farZ);
 
         XMMATRIX GetViewMatrix() const;
         XMMATRIX GetPerspectiveProjectionMatrix() const;
         XMMATRIX GetOrthoProjectionMatrix() const;
+        
         FORCEINLINE const BoundingFrustum& GetCameraFrustum() const { return m_frustum; }
 
         FORCEINLINE float GetNearZ() const { return m_nearZ; }
@@ -46,11 +48,6 @@ namespace Scald
         void AdjustPitch(float adjustPitchValue);
 
     private:
-        XMFLOAT3 m_position = {0.0f, 0.0f, 0.0f};
-        XMFLOAT3 m_right = {1.0f, 0.0f, 0.0f};
-        XMFLOAT3 m_up = {0.0f, 1.0f, 0.0f};
-        XMFLOAT3 m_forward = {0.0f, 0.0f, 1.0f};
-
         float m_nearZ;
         float m_farZ;
         float m_fovYRad;
@@ -58,12 +55,18 @@ namespace Scald
         float m_nearWindowHeight;
         float m_farWindowHeight;
 
+        XMFLOAT3 m_position = {0.0f, 0.0f, 0.0f};
+        XMFLOAT3 m_right    = {1.0f, 0.0f, 0.0f};
+        XMFLOAT3 m_up       = {0.0f, 1.0f, 0.0f};
+        XMFLOAT3 m_forward  = {0.0f, 0.0f, 1.0f};
+
         bool m_isDirty = false;
 
+        // For CPU side frustum culling
         BoundingFrustum m_frustum;
 
-        XMMATRIX m_view = XMMatrixIdentity();
-        XMMATRIX m_persProj = XMMatrixIdentity();
-        XMMATRIX m_orthProj = XMMatrixIdentity();
+        XMMATRIX m_view;
+        XMMATRIX m_persProj;
+        XMMATRIX m_orthProj;
     };
 }
